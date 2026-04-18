@@ -1,0 +1,182 @@
+.slideTitle { color: var(--accent); font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+.concept { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px; }
+.explanations { display: flex; flex-direction: column; gap: 10px; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+  transition: grid-template-columns 0.3s ease;
+}
+
+.layout:has(.sidebarCollapsed) {
+  grid-template-columns: minmax(0, 1fr) 36px;
+}
+
+.main { min-width: 0; }
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  max-height: calc(100vh - 80px);
+  background: linear-gradient(180deg, rgba(15, 20, 45, 0.85), rgba(10, 10, 31, 0.95));
+  border: 1px solid rgba(100, 180, 255, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: width 0.3s ease;
+  overflow: hidden;
+}
+
+.sidebarInner {
+  padding: 16px 14px 14px 14px;
+  overflow-y: auto;
+  max-height: calc(100vh - 82px);
+}
+
+.sidebarInner::-webkit-scrollbar { width: 6px; }
+.sidebarInner::-webkit-scrollbar-track { background: transparent; }
+.sidebarInner::-webkit-scrollbar-thumb {
+  background: rgba(100, 180, 255, 0.25);
+  border-radius: 3px;
+}
+
+.sidebarCollapsed {
+  background: linear-gradient(180deg, rgba(15, 20, 45, 0.6), rgba(10, 10, 31, 0.8));
+}
+
+.sidebarToggle {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(100, 180, 255, 0.35);
+  background: rgba(10, 10, 31, 0.9);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  z-index: 2;
+  transition: all 0.2s;
+}
+
+.sidebarToggle:hover { background: var(--accent); color: #0a0a1f; }
+
+.sidebarHeader { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+
+.sidebarDot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+
+.sidebarTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.3px;
+}
+
+.sidebarSubtitle {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin: 0 0 12px 16px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.collapsedLabel {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 40px 0 16px;
+  text-align: center;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  opacity: 0.6;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(100, 180, 255, 0.15);
+  padding-bottom: 6px;
+  overflow-x: auto;
+}
+
+.tabs::-webkit-scrollbar { height: 3px; }
+.tabs::-webkit-scrollbar-thumb {
+  background: rgba(100, 180, 255, 0.3);
+  border-radius: 2px;
+}
+
+.tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-dim);
+  font-size: 10.5px;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 5px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.tab:hover { color: var(--text-secondary); background: rgba(100, 180, 255, 0.06); }
+
+.tabActive {
+  color: var(--accent);
+  background: rgba(100, 180, 255, 0.12);
+  border-color: rgba(100, 180, 255, 0.3);
+  font-weight: 600;
+}
+
+.codeSection { display: flex; flex-direction: column; gap: 12px; }
+
+.codeLabel {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+  font-style: italic;
+}
+
+.codeBlock {
+  background: #0a0a1f;
+  border: 1px solid rgba(100, 180, 255, 0.18);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #d8e0f5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  margin: 0;
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+.codeBlock::-webkit-scrollbar { width: 5px; }
+.codeBlock::-webkit-scrollbar-thumb {
+  background: rgba(100, 180, 255, 0.25);
+  border-radius: 3px;
+}
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+}

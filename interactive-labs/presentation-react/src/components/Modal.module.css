@@ -1,0 +1,202 @@
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(5, 5, 20, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 40px 20px;
+  animation: fadeIn 0.18s ease;
+  overscroll-behavior: contain;
+}
+
+.modal {
+  background: linear-gradient(180deg, #10102a 0%, #0a0a1f 100%);
+  border: 1px solid rgba(100, 180, 255, 0.3);
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(100, 180, 255, 0.1);
+  max-width: 860px;
+  width: 100%;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.22s ease;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid rgba(100, 180, 255, 0.15);
+}
+
+.title {
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.subtitle {
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  margin: 4px 0 0 0;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.close {
+  background: transparent;
+  border: 1px solid rgba(100, 180, 255, 0.25);
+  color: var(--text-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.close:hover {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+.body {
+  padding: 18px 24px 24px;
+  overflow-y: auto;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.body::-webkit-scrollbar { width: 8px; }
+.body::-webkit-scrollbar-track { background: transparent; }
+.body::-webkit-scrollbar-thumb {
+  background: rgba(100, 180, 255, 0.25);
+  border-radius: 4px;
+}
+
+.body h3 {
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 18px 0 8px;
+}
+
+.body h3:first-child { margin-top: 0; }
+
+.body code {
+  background: rgba(100, 180, 255, 0.1);
+  color: #a9d0ff;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.body ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.body li { margin-bottom: 6px; }
+
+.body a {
+  color: #a9d0ff;
+  text-decoration: underline;
+}
+
+.body strong { color: var(--text-primary); }
+
+.body .pyramid {
+  background: rgba(10, 10, 31, 0.6);
+  border: 1px solid rgba(100, 180, 255, 0.2);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.9;
+}
+
+.body .row {
+  display: flex;
+  gap: 12px;
+  padding: 8px 10px;
+  border-left: 3px solid rgba(100, 180, 255, 0.3);
+  margin: 6px 0;
+  background: rgba(100, 180, 255, 0.04);
+  border-radius: 0 8px 8px 0;
+}
+
+.body .row strong { min-width: 130px; color: var(--accent); }
+
+/* ── Open button (replaces big InfoBox) ── */
+.openBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: rgba(100, 180, 255, 0.06);
+  border: 1px solid rgba(100, 180, 255, 0.25);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  padding: 11px 14px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  text-align: left;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.openBtn:hover {
+  background: rgba(100, 180, 255, 0.12);
+  border-color: rgba(100, 180, 255, 0.5);
+  transform: translateX(2px);
+}
+
+.openBtnIcon { font-size: 1.1rem; }
+
+.openBtnLabel {
+  flex: 1;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.openBtnArrow {
+  color: var(--accent);
+  font-weight: 700;
+  transition: transform 0.15s;
+}
+
+.openBtn:hover .openBtnArrow {
+  transform: translateX(3px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

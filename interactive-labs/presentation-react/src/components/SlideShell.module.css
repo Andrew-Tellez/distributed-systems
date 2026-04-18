@@ -1,0 +1,22 @@
+.slide {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  pointer-events: none;
+  overflow-y: auto;
+  padding: 40px 24px 60px;
+}
+
+.slide.active {
+  pointer-events: all;
+}
+
+.inner {
+  max-width: 960px;
+  width: 100%;
+}

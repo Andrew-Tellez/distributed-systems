@@ -1,0 +1,57 @@
+.stage {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 20px 0;
+  position: relative;
+}
+
+.canvas {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.canvas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.playBtn {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background: var(--accent);
+  color: var(--bg-primary);
+  border: none;
+  padding: 8px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s ease;
+  z-index: 10;
+}
+
+.playBtn:hover {
+  background: var(--green);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(0, 255, 148, 0.3);
+}
+
+.playBtn:active {
+  transform: scale(0.96);
+}
+
+.playBtn.playing {
+  background: var(--bg-elevated);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  cursor: default;
+}

@@ -1,0 +1,29 @@
+.box {
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.bad {
+  background: rgba(255, 68, 102, 0.06);
+  border: 1px solid rgba(255, 68, 102, 0.15);
+  border-left: 3px solid var(--red);
+  color: #ff8899;
+}
+
+.good {
+  background: rgba(0, 255, 148, 0.06);
+  border: 1px solid rgba(0, 255, 148, 0.15);
+  border-left: 3px solid var(--green);
+  color: #88ffbb;
+}
+
+.info {
+  background: rgba(100, 180, 255, 0.06);
+  border: 1px solid rgba(100, 180, 255, 0.18);
+  border-left: 3px solid #64b4ff;
+  color: #a9d0ff;
+  font-size: 13px;
+}

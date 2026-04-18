@@ -1,0 +1,64 @@
+.slideTitle { color: var(--accent); font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.5px; }
+.subtitle { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 20px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.25s ease;
+  cursor: default;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.card.error {
+  border-left: 3px solid var(--red);
+}
+.card.error:hover {
+  box-shadow: 0 4px 24px rgba(255, 68, 102, 0.12);
+}
+
+.card.warn {
+  border-left: 3px solid var(--yellow);
+}
+.card.warn:hover {
+  box-shadow: 0 4px 24px rgba(255, 170, 34, 0.12);
+}
+
+.severity {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.card.error .severity { color: var(--red); }
+.card.warn .severity { color: var(--yellow); }
+
+.lintName {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.desc {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 700px) {
+  .grid { grid-template-columns: 1fr; }
+}
